@@ -55,6 +55,8 @@ Each player's device is picked in the launcher's Controls menu.
 
 Online play is the game's own 2-player versus with the second player on another PC. Every PC needs the game with its own ROM.
 
+> **Note:** online play has only been tested with two copies of the game on the same PC so far (10 minutes, no desync). It has not yet been tested between two different PCs over a network.
+
 1. One person starts **Mortal Kombat Trilogy - host an online game** (or `Host Online.bat`). The dialog shows this PC's address (the Radmin VPN one when Radmin is running) with a Copy button, the port and the input delay. Windows may ask to allow the game through the firewall: allow it.
 2. The other starts **Mortal Kombat Trilogy - join an online game** (or `Join Online.bat`). Games hosted on the same network or the same Radmin VPN network appear in the list by themselves and fill in the address; you can also type any address.
 3. The game starts on both PCs at the same moment. The host is player 1, the partner player 2; each plays with their own controller or keyboard.
