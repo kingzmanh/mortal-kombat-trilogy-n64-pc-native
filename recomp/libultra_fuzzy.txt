@@ -1,0 +1,204 @@
+80093D10     20 ?                            0.000     0  | -
+80093D30     20 ?                            0.000     0  | -
+80093D50     2C memcpy                       0.571    28  | -
+80093D7C     28 ?                            0.000     0  | -
+80093DA4     40 ?                            0.000     0  | -
+80093DF0     70 osViRepeatLine               0.627    5C  | osViBlack 0.63
+80093E60     6C n_alSynAddSndPlayer          0.571    58  | n_alSynAddPlayer 0.57
+80093ECC     38 proutSprintf                 0.667    34  | osViGetNextFramebuffer 0.64
+80093F10     7C ?                            0.000     0  | -
+80093F90     84 osGetTime                    0.485    84  | n_alSynSetPan 0.45
+80094020    230 alLoadParam                  0.283   1AC  | n_alCSeqNewMarker 0.25
+80094290    144 alCSPNew                     0.428   170  | osViSetSpecialFeatures 0.40
+800943E0    150 osStartThread                0.519   118  | osRecvMesg 0.39
+80094530    17C osCreatePiManager            0.410   190  | osCreateViManager 0.39
+800946B0     2C osCreateMesgQueue            0.900    24  | n_alSynDelete 0.67
+800946E0    184 osCartRomInit                0.356   178  | osCreatePiManager 0.31
+80094864    1A0 viMgrMain                    0.592   198  | osCreatePiManager 0.37
+80094A20     14 __vsDelta                    0.667    1C  | __n_vsDelta 0.67
+80094A40     68 n_alSynAddPlayer             0.622    4C  | osViSetMode 0.58
+80094AB0    1B8 osViSetSpecialFeatures       0.744   164  | __scSchedule 0.34
+80094C70     2C rmonPrintf                   0.500    14  | osSyncPrintf 0.50
+80094C9C     3C ?                            0.000     0  | -
+80094CD8     3C ?                            0.000     0  | -
+80094D14     2C rmonPrintf                   0.500    14  | osSyncPrintf 0.50
+80094D40     3C ?                            0.000     0  | -
+80094D7C     5C ?                            0.000     0  | -
+80094DD8     30 ?                            0.000     0  | -
+80094E08     60 ?                            0.000     0  | -
+80094E68     9C ?                            0.000     0  | -
+80094F04     2C rmonPrintf                   0.500    14  | osSyncPrintf 0.50
+80094F30     68 osViSetEvent                 0.667    58  | __osSetHWIntrRoutine 0.60
+80094FA0    1FC osContInit                   0.339   19C  | osFlashReadArray 0.31
+8009519C     D0 __osPfsGetInitData           0.598    B4  | __osContGetInitData 0.60
+8009526C     F4 __osPackRequestData          0.537    BC  | __osPackReadData 0.49
+80095360     6C osViSetEvent                 0.612    58  | osGetTime 0.60
+800953D0     50 osViSwapBuffer               0.649    44  | osViGetNextFramebuffer 0.65
+80095420    138 osRecvMesg                   0.728   124  | osSendMesg 0.62
+80095560     80 alSynStopVoice               0.571    7C  | alSynFreeVoice 0.54
+800955E0     40 osViGetNextFramebuffer       0.800    38  | osViGetCurrentFramebuffer 0.80
+80095620     20 spShow                       0.800    1C  | spHide 0.80
+80095640    14C osSendMesg                   0.642   130  | osRecvMesg 0.63
+80095790     28 alCopy                       0.609    34  | memcpy 0.50
+800957C0    11C __scHandleRetrace            0.356   100  | _n_loadBuffer 0.34
+800958DC    160 osPfsFileState               0.360   194  | osCreatePiManager 0.32
+80095A3C     40 osSpTaskStartGo              0.741    2C  | _collectPVoices 0.54
+80095A80     34 alHeapInit                   0.846    34  | osCreateMesgQueue 0.64
+80095AC0     54 alHeapDBAlloc                0.667    48  | proutSprintf 0.35
+80095B20     74 ?                            0.000     0  | -
+80095BA0     AC ?                            0.000     0  | -
+80095C50     74 ?                            0.000     0  | -
+80095CD0    104 n_alSeqNewMarker             0.463   114  | alSeqNewMarker 0.46
+80095DE0     D4 osStopTimer                  0.515    C0  | n_alSynSetVol 0.40
+80095EC0     C4 osSetEventMesg               0.522    AC  | __n_CSPHandleNextSeqEvent 0.43
+80095F84     A8 __osPfsGetInitData           0.575    B4  | __osContGetInitData 0.57
+8009602C     EC __osPackRequestData          0.566    BC  | __osPackReadData 0.46
+80096120     84 osContStartQuery             0.708    80  | osContStartReadData 0.69
+800961A4     28 spShow                       0.706    1C  | spHide 0.71
+800961D0     1C ?                            0.000     0  | -
+800961EC     1C ?                            0.000     0  | -
+80096208     A0 ?                            0.000     0  | -
+800962A8     9C ?                            0.000     0  | -
+80096344     18 ?                            0.000     0  | -
+8009635C     18 ?                            0.000     0  | -
+80096374     34 ?                            0.000     0  | -
+800963A8     30 ?                            0.000     0  | -
+800963E0    160 osAiSetFrequency             0.468   118  | -
+80096540     30 alUnlink                     0.833    30  | __osDequeueThread 0.56
+80096570     24 alLink                       0.824    20  | n_alSynDelete 0.75
+80096594     38 alClose                      0.769    30  | n_alClose 0.71
+800965CC     34 alInit                       0.667    2C  | alClose 0.64
+80096600     A8 osAiSetNextBuffer            0.506    94  | osVoiceControlGain 0.45
+800966B0      C osAiGetStatus                0.857    10  | osAiGetLength 0.86
+800966C0      8 n_alSynFreeFX                1.000     8  | alSynFreeFX 1.00
+800966C8     58 _n_timeToSamplesNoRound      0.571    50  | _n_timeToSamples 0.56
+80096720     38 _n_freePVoice                0.643    38  | _freePVoice 0.60
+80096758     60 alEvtqFlush                  0.630    78  | _collectPVoices 0.62
+800967B8     18 _n_freeParam                 1.000    18  | __freeParam 1.00
+800967D0     30 __n_allocParam               0.696    2C  | __allocParam 0.70
+80096800      8 n_alSynFreeFX                1.000     8  | alSynFreeFX 1.00
+80096808    288 __osViSwapContext            0.101   308  | -
+80096A90    300 alSynNew                     0.399   2CC  | n_alSynNew 0.17
+80096D90     50 n_alSynAddSndPlayer          0.571    58  | osViSetMode 0.56
+80096DE0     E8 n_alSeqNewMarker             0.441   114  | alSeqNewMarker 0.44
+80096EC8    140 alSynAllocVoice              0.727   128  | n_alSeqNewMarker 0.46
+80097010     E4 alSynSetVol                  0.408    B8  | alAuxBusPull 0.36
+80097100     84 alSynStopVoice               0.562    7C  | alSynFreeVoice 0.56
+80097190     9C alSynSetFXMix                0.608    A0  | alSynSetPan 0.59
+80097230     84 alSynStopVoice               0.562    7C  | alSynFreeVoice 0.56
+800972C0     78 n_alSynSetPan                0.603    84  | n_alSynStartVoice 0.59
+80097340     B0 alSynStartVoice              0.494    94  | _removeEvents 0.44
+800973F0     10 spXSetZ                      0.667     8  | spX2SetZ 0.67
+800973F8      8 spXSetZ                      1.000     8  | spX2SetZ 1.00
+80097400     20 ?                            0.000     0  | -
+80097420     1C ?                            0.000     0  | -
+80097440    124 __osViInit                   0.406   104  | osFlashSectorErase 0.38
+80097570    82C __n_CSPHandleMIDIMsg         0.082   838  | __CSPHandleMIDIMsg 0.08
+80097D9C    958 ?                            0.000     0  | -
+80098700     B8 ?                            0.000     0  | -
+800987C0      C n_alSynFreeFX                0.800     8  | alSynFreeFX 0.80
+800987D0     8C osSetEventMesg               0.462    AC  | osFlashReadStatus 0.46
+8009885C    178 __osTimerInterrupt           0.509   13C  | osSetTimer 0.41
+800989D4     74 n_alSynAddSeqPlayer          0.536    6C  | n_alSynStopVoice 0.52
+80098A48    188 n_alLoadParam                0.406   18C  | alLoadParam 0.38
+80098BD0     10 n_alSynFreeFX                0.667     8  | alSynFreeFX 0.67
+80098BE0      C n_alSynFreeFX                0.800     8  | alSynFreeFX 0.80
+80098BF0     10 n_alSynFreeFX                0.667     8  | alSynFreeFX 0.67
+80098C00     50 _collectPVoices              0.585    54  | __osSpRawReadIo 0.56
+80098C50     4C _collectPVoices              0.550    54  | _freePVoice 0.51
+80098CA0     10 n_alSynFreeFX                0.667     8  | alSynFreeFX 0.67
+80098CB0    8B8 ?                            0.000     0  | -
+800991B0     18 _n_freeParam                 0.667    18  | __freeParam 0.67
+800991C8     30 ?                            0.000     0  | -
+800991F8     B4 __n_CSPRepostEvent           0.444    90  | __CSPRepostEvent 0.44
+800992AC     34 alInit                       0.417    2C  | guRandom 0.33
+800992E0     90 ?                            0.000     0  | -
+80099370     48 alUnlink                     0.467    30  | __n_mapVoice 0.37
+800993B8     10 _n_freeParam                 0.800    18  | __freeParam 0.80
+800993C8    1A0 ?                            0.000     0  | -
+800993E8    180 ?                            0.000     0  | -
+80099510     58 ?                            0.000     0  | -
+80099570     54 __osPiRawReadIo              0.780    50  | __osPiRawWriteIo 0.75
+800995D0     9C ?                            0.000     0  | -
+80099670     40 __osDequeueThread            0.621    34  | __scYield 0.60
+800996B0     50 __osSiGetAccess              0.596    6C  | __osPiGetAccess 0.60
+80099700     44 osSpTaskStartGo              0.571    2C  | alClose 0.55
+80099744     2C __osSiRelAccess              0.667    28  | __osPiRelAccess 0.67
+80099770     18 osGetThreadPri               1.000    18  | osGetThreadId 1.00
+80099790     E0 osSetThreadPri               0.660    C8  | _allocatePVoice 0.43
+80099870     E0 __osPiRawStartDma            0.519    D0  | __scHandleRSP 0.47
+80099950    174 osPfsFileState               0.381   194  | osRecvMesg 0.30
+80099AD0      C osPiGetDeviceType            1.000     C  | __osViGetNextContext 1.00
+80099AE0    35C __osViSwapContext            0.425   308  | n_alFxNew 0.27
+80099E40     AC __osSiRawStartDma            0.500    A4  | __n_handleNextSeqEvent 0.42
+80099EF0     50 __osSiGetAccess              0.596    6C  | __osPiGetAccess 0.60
+80099F40     44 osSpTaskStartGo              0.571    2C  | alClose 0.55
+80099F84     2C __osSiRelAccess              0.667    28  | __osPiRelAccess 0.67
+80099FB0      C __osSpGetStatus              0.857    10  | osGetRegionBufSize 0.80
+80099FC0      C __osSpSetStatus              0.857    10  | alSynDelete 0.80
+80099FD0    304 osPfsAllocateFile            0.160   30C  | n_alCSeqNewMarker 0.15
+8009A2E0     34 __osSpSetPc                  0.560    30  | osSpTaskStartGo 0.50
+8009A320     8C osScRemoveClient             0.451    90  | __n_CSPRepostEvent 0.45
+8009A3B0     2C __osSpSetPc                  0.435    30  | coss 0.29
+8009A3E0    150 osSendMesg                   0.675   130  | osJamMesg 0.67
+8009A530     28 __osFlashGetAddr             0.706    1C  | osPiGetCmdQueue 0.67
+8009A560      8 alSynDelete                  1.000     8  | osViExtendVStart 0.80
+8009A570     30 ?                            0.000     0  | -
+8009A5A0     44 alSaveNew                    0.765    44  | alMainBusNew 0.60
+8009A5E4     54 alSynAddPlayer               0.634    50  | alSaveNew 0.63
+8009A638     54 alSynAddPlayer               0.634    50  | alSaveNew 0.63
+8009A68C     88 alResampleNew                0.667    8C  | _n_filterBuffer 0.44
+8009A714     A8 alLoadNew                    0.488    B0  | alEnvmixerNew 0.45
+8009A7BC     A4 alEnvmixerNew                0.690    B8  | alResampleNew 0.53
+8009A860     A0 _init_lpfilter               0.519    A4  | -
+8009A900    418 n_alFxNew                    0.472   3EC  | alFxNew 0.46
+8009AD20     98 alSynAllocFX                 0.667    94  | alEvtqFlush 0.53
+8009ADC0     30 alMainBusParam               0.667    30  | alAuxBusParam 0.67
+8009ADF0    120 alMainBusPull                0.645   140  | alAuxBusPull 0.47
+8009AF10    1D4 n_alLoadParam                0.491   18C  | alLoadParam 0.48
+8009B0E4    3AC alRaw16Pull                  0.438   39C  | alFxPull 0.29
+8009B490    12C _n_saveBuffer                0.400   118  | _n_loadBuffer 0.35
+8009B5BC    4A0 alAdpcmPull                  0.499   444  | n_alAdpcmPull 0.48
+8009BA60     EC alResampleParam              0.542    C0  | __scHandleRetrace 0.42
+8009BB4C    208 alResamplePull               0.474   1EC  | n_alResamplePull 0.47
+8009BD60     28 _ldexpf                      0.947    24  | -
+8009BD88     EC _frexpf                      0.365    E0  | -
+8009BE74     E0 alEnvmixerParam              0.550    D4  | alSynSetVol 0.37
+8009BF54    1D0 ?                            0.000     0  | -
+8009C124    298 _pullSubFrame                0.473   2D4  | -
+8009C3BC     B0 _getVol                      0.468    84  | -
+8009C46C    548 alEnvmixerPull               0.511   500  | n_alEnvmixerPull 0.44
+8009C9C0     30 alMainBusParam               0.667    30  | alAuxBusParam 0.67
+8009C9F0     D8 alAuxBusPull                 0.550    DC  | alSynSetVol 0.50
+8009CAD0     34 alSaveParam                  0.609    28  | -
+8009CB04     8C alSavePull                   0.597    A8  | n_alMainBusPull 0.46
+8009CB90     60 ?                            0.000     0  | -
+8009CBF0    300 _Litob                       0.418   250  | __osDevMgrMain 0.33
+8009CEF0    600 _Genld                       0.231   5A8  | _Putfld 0.23
+8009D4F0     E0 ?                            0.000     0  | -
+8009D5D0    6F0 _Genld                       0.395   5A8  | n_alEnvmixerPull 0.16
+8009DCC0      C n_alSynFreeFX                0.800     8  | alSynFreeFX 0.80
+8009DCD0     2C coss                         0.286    28  | -
+8009DD00     30 ?                            0.000     0  | -
+8009DD30     58 readVarLen                   0.476    50  | read32 0.48
+8009DD88     C0 __osSyncPutChars             0.427    DC  | __osVoiceCheckResult 0.40
+8009DE48     D8 n_alSynRemovePlayer          0.432    E4  | __osGbpakSetBank 0.43
+8009DF20     4C alSaveNew                    0.667    44  | __osSiCreateAccessQueue 0.60
+8009DF6C     2C spShow                       0.667    1C  | spHide 0.67
+8009DF98    1DC osCreatePiManager            0.347   190  | viMgrMain 0.32
+8009E180    124 __osSyncPutChars             0.531    DC  | n_alEvtqPostEvent 0.37
+8009E2B0     F8 osDestroyThread              0.603    D8  | osSetThreadPri 0.54
+8009E3B0     1C alFilterNew                  1.000    1C  | rmonPrintf 0.83
+8009E3D0     A8 _doModFunc                   0.442    8C  | -
+8009E478     B8 _filterBuffer                0.518    9C  | n_alSynSetVol 0.43
+8009E530    188 _saveBuffer                  0.495   170  | _n_loadBuffer 0.42
+8009E6B8    18C _loadBuffer                  0.429   170  | _saveBuffer 0.42
+8009E844    224 _loadOutputBuffer            0.561   218  | _n_loadOutputBuffer 0.48
+8009EA68    218 n_alFxParamHdl               0.589   1F0  | alFxParamHdl 0.59
+8009EC80     18 n_alSeqpDelete               0.462    1C  | n_alCSPDelete 0.46
+8009EC98    340 n_alFxPull                   0.411   310  | alFxPull 0.31
+8009EFE0     74 __osPfsGetOneChannelData     0.262    80  | -
+8009F060    100 __osInsertTimer              0.400   108  | __osTimerInterrupt 0.39
+8009F160     84 ldiv                         0.606    84  | -
+8009F1F0      C n_alSynFreeFX                0.800     8  | alSynFreeFX 0.80
+8009F200     58 n_alSynAddSndPlayer          0.591    58  | osViSetMode 0.59

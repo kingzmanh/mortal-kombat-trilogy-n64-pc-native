@@ -1,0 +1,52 @@
+# Hand-identified functions (VRAM SIZE NAME note). Later files win over n64sym_good.txt.
+#
+# libultra 2.0D interrupt helpers: the game links three copies of the disable/restore pair.
+# 0x80097400/0x80097420 are libultra's own (runtime names); the other copies are stubbed in
+# mkt.toml (no interrupts on PC: disable returns garbage that only restore reads back).
+80097400     20 __osDisableInt          libultra copy
+80097420     1C __osRestoreInt          libultra copy
+80084440     20 mkt_DisableInt_a        game copy (mfc0 SR, clear IE)
+80084460     20 mkt_RestoreInt_a        game copy (mfc0 SR, or a0)
+80093D10     20 mkt_DisableInt_b        copy
+80093D30     20 mkt_RestoreInt_b        copy
+# osInitialize (2.0D has no __osInitialize_common split): SR/FPCSR setup, PIF handshake,
+# exception vector copy to 0x80000000/80/100/180.
+80094020    230 osInitialize            init
+# Small hardware accessors n64sym marked "tiny" (checked by hand: one mfc0/mtc0 or one
+# RCP register access each).
+800966B0      C osAiGetLength           lw AI_LEN
+800987C0      C osGetCount              mfc0 Count
+80098BD0     10 __osSetSR
+80098BE0      C __osGetSR
+80098BF0     10 __osSetFpcCsr
+80099FB0      C __osSpGetStatus
+80099FC0      C __osSpSetStatus
+8009A2E0     34 __osSpSetPc
+8009DCC0      C __osSetCompare
+8009F1F0      C __osGetCause
+# osDestroyThread: n64sym matched 3 places; this one calls __osDispatchThread (checked).
+8009E2B0     F8 osDestroyThread
+# exceptasm pieces between named handlers (ignored in mkt.toml; the runtime replaces them).
+800991B0     18 mkt_exc_800991B0
+800991C8     30 mkt_exc_800991C8
+800993E8    180 mkt_exc_800993E8
+80098CA0     10 __osExceptionPreamble
+# Link fixes (names the runtime/ignore lists expect).
+80094864    1A0 viMgrMain               n64sym called it vimgr_text_0184 (the runtime has its own VI manager)
+80094FA0    1FC osContInit              calls __osSiRawStartDma/__osContGetInitData/__osPackRequestData
+80099700     44 __osPiGetAccess         calls __osPiCreateAccessQueue (n64sym said __osSiGetAccess)
+80099744     2C __osPiRelAccess
+80099F40     44 __osSiGetAccess
+80099F84     2C __osSiRelAccess
+# __d_to_ull is on N64Recomp's ignore list but this runtime has no replacement: recompile
+# the game's own copy under another name.
+80096208     A0 mkt_d_to_ull
+8009DD88     C0 mkt_RdbSend             writes the dev-board RDB port at 0xC0000000 (stubbed)
+8009DE48      ? mkt_RdbSend2            second dev-board RDB writer (stubbed)
+# Midway's cooperative process system: context save / restore / swap / exec (hand-written
+# assembly that jumps through saved $ra on another stack). Replaced by host fibers
+# (host/src/midway_procs.cpp); listed as ignored in mkt.toml.
+80080964     38 mkt_proc_save            save ra/sp/fp/gp/s0-s7 into block a0
+8008099C     5C mkt_proc_restore         load block a0 and "return" into it (no save)
+800809F8     8C mkt_proc_swap            save into a1, then restore a0
+80080A84     38 mkt_proc_exec            start block a0's ra with its sp (fp = sp), never returns

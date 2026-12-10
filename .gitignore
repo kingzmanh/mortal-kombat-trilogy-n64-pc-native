@@ -1,0 +1,15 @@
+# Never commit the game: the ROM, anything generated from it, or built files.
+*.z64
+*.v64
+*.n64
+RecompiledFuncs/
+host/build-*/
+installer/Output/
+test-shots/
+graphify-out/
+tools/dl/
+__pycache__/
+*.log
+*.err
+crash.log
+build_local.cmd

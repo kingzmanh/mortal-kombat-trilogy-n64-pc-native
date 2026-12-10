@@ -1,0 +1,282 @@
+[  0%] (built-in signatures)                            [  0%] (built-in signatures)                            [  1%] (built-in signatures)                            [  2%] (built-in signatures)                            [  3%] (built-in signatures)                            [  4%] (built-in signatures)                            [  5%] (built-in signatures)                            [  6%] (built-in signatures)                            [  7%] (built-in signatures)                            [  8%] (built-in signatures)                            [  9%] (built-in signatures)                            [ 10%] (built-in signatures)                            [ 11%] (built-in signatures)                            [ 12%] (built-in signatures)                            [ 13%] (built-in signatures)                            [ 14%] (built-in signatures)                            [ 15%] (built-in signatures)                            [ 16%] (built-in signatures)                            [ 17%] (built-in signatures)                            [ 18%] (built-in signatures)                            [ 19%] (built-in signatures)                            [ 20%] (built-in signatures)                            [ 21%] (built-in signatures)                            [ 22%] (built-in signatures)                            [ 23%] (built-in signatures)                            [ 24%] (built-in signatures)                            [ 25%] (built-in signatures)                            [ 26%] (built-in signatures)                            [ 27%] (built-in signatures)                            [ 28%] (built-in signatures)                            [ 29%] (built-in signatures)                            [ 30%] (built-in signatures)                            [ 31%] (built-in signatures)                            [ 32%] (built-in signatures)                            [ 33%] (built-in signatures)                            [ 34%] (built-in signatures)                            [ 35%] (built-in signatures)                            [ 36%] (built-in signatures)                            [ 37%] (built-in signatures)                            [ 38%] (built-in signatures)                            [ 39%] (built-in signatures)                            [ 40%] (built-in signatures)                            [ 41%] (built-in signatures)                            [ 42%] (built-in signatures)                            [ 43%] (built-in signatures)                            [ 44%] (built-in signatures)                            [ 45%] (built-in signatures)                            [ 46%] (built-in signatures)                            [ 47%] (built-in signatures)                            [ 48%] (built-in signatures)                            [ 49%] (built-in signatures)                            [ 50%] (built-in signatures)                            [ 51%] (built-in signatures)                            [ 52%] (built-in signatures)                            [ 53%] (built-in signatures)                            [ 54%] (built-in signatures)                            [ 55%] (built-in signatures)                            [ 56%] (built-in signatures)                            [ 57%] (built-in signatures)                            [ 58%] (built-in signatures)                            [ 59%] (built-in signatures)                            [ 60%] (built-in signatures)                            [ 61%] (built-in signatures)                            [ 62%] (built-in signatures)                            [ 63%] (built-in signatures)                            [ 64%] (built-in signatures)                            [ 65%] (built-in signatures)                            [ 66%] (built-in signatures)                            [ 67%] (built-in signatures)                            [ 68%] (built-in signatures)                            [ 69%] (built-in signatures)                            [ 70%] (built-in signatures)                            [ 71%] (built-in signatures)                            [ 72%] (built-in signatures)                            [ 73%] (built-in signatures)                            [ 74%] (built-in signatures)                            [ 75%] (built-in signatures)                            [ 76%] (built-in signatures)                            [ 77%] (built-in signatures)                            [ 78%] (built-in signatures)                            [ 79%] (built-in signatures)                            [ 80%] (built-in signatures)                            [ 81%] (built-in signatures)                            [ 82%] (built-in signatures)                            [ 83%] (built-in signatures)                            [ 84%] (built-in signatures)                            [ 85%] (built-in signatures)                            [ 86%] (built-in signatures)                            [ 87%] (built-in signatures)                            [ 88%] (built-in signatures)                            [ 89%] (built-in signatures)                            [ 90%] (built-in signatures)                            [ 91%] (built-in signatures)                            [ 92%] (built-in signatures)                            [ 93%] (built-in signatures)                            [ 94%] (built-in signatures)                            [ 95%] (built-in signatures)                            [ 96%] (built-in signatures)                            [ 97%] (built-in signatures)                            [ 98%] (built-in signatures)                            80000308 osRomBase
+80001D90 __dummy
+80001F84 __osCleanupThread
+80005630 osAfterPreNMI
+80005650 __osSpSetPc
+80006B94 n_alSeqpDelete
+80006EB4 n_alSynRemovePlayer
+80010C54 __osCleanupThread
+80013A5C alSynDelete
+8003AA14 fbSetBg
+8005B8B0 ptstart
+80080330 osDestroyThread
+80084440 __osDisableInt
+800894A4 alSynFreeFX
+80089840 osSetTime
+80089854 MusPtrBankGetCurrent
+8008B9EC osBbCardChange
+8008F348 osViExtendVStart
+8008F3AC alHeapCheck
+8008F3B8 n_alSynFreeFX
+8008F3C0 myfree
+8008F3CC leoInitUnit_atten
+80093D50 memcpy
+80093D7C strlen
+80093DA4 strchr
+80093DF0 osDestroyThread
+80093E60 sprintf
+80093ECC sprintf_text_006C
+80093F10 osVirtualToPhysical
+80093F90 osGetTime
+80094290 osCreateThread
+800943E0 osStartThread
+80094530 osCreatePiManager
+800946B0 osCreateMesgQueue
+800946E0 osCreateViManager
+80094864 vimgr_text_0184
+80094A40 osViSetMode
+80094AB0 osViSetSpecialFeatures
+80094C70 __ull_rshift
+80094C9C __ull_rem
+80094CD8 __ull_div
+80094D14 __ll_lshift
+80094D7C __ll_div
+80094DD8 __ll_mul
+80094E08 __ull_divremi
+80094E68 __ll_mod
+80094F04 __ll_rshift
+80094F30 osSetEventMesg
+8009519C __osContGetInitData
+8009526C __osPackRequestData
+80095360 osViSetEvent
+800953D0 osViSwapBuffer
+80095420 osRecvMesg
+80095560 osSpTaskYielded
+800955E0 osViGetCurrentFramebuffer
+80095620 osSpTaskYield
+80095640 osSendMesg
+80095790 osWritebackDCacheAll
+800957C0 sptask_text_0000
+800958DC osSpTaskLoad
+80095A3C osSpTaskStartGo
+80095A80 alHeapInit
+80095AC0 alHeapDBAlloc
+80095B20 osWritebackDCache
+80095BA0 osInvalDCache
+80095C50 osInvalICache
+80095CD0 osPiStartDma
+80095DE0 osSetTimer
+80095EC0 osContStartReadData
+80095F84 osContGetReadData
+8009602C contreaddata_text_017C
+80096120 osContStartQuery
+800961A4 osContGetQuery
+800961D0 __d_to_ll
+800961EC __f_to_ll
+80096208 __d_to_ull
+800962A8 __f_to_ull
+80096344 __ll_to_d
+8009635C __ll_to_f
+80096374 __ull_to_d
+800963A8 __ull_to_f
+800963E0 osAiSetFrequency
+80096540 alUnlink
+80096570 alLink
+80096594 alClose
+800965CC alInit
+80096600 osAiSetNextBuffer
+800966B0 osAiGetLength
+800966C8 _timeToSamples
+80096720 _freePVoice
+80096758 _collectPVoices
+800967B8 __freeParam
+800967D0 __allocParam
+80096A90 alSynNew
+80096D90 alSynAddPlayer
+80096DE0 _allocatePVoice
+80096EC8 alSynAllocVoice
+80097010 alSynStartVoiceParams
+80097100 alSynSetPitch
+80097190 alSynSetVol
+80097230 alSynSetPan
+800972C0 alSynStopVoice
+80097340 alSynFreeVoice
+800973F0 alSynSetPriority
+800973F8 alSynSetPriority
+80097400 __osDisableInt
+80097420 __osRestoreInt
+80097440 __osViInit
+80097570 _Printf
+80097D9C xprintf_text_082C
+80098700 __osProbeTLB
+800987C0 osGetCount
+800987D0 __osTimerServicesInit
+8009885C __osTimerInterrupt
+800989D4 __osSetTimerIntr
+80098A48 __osInsertTimer
+80098BD0 __osSetSR
+80098BE0 __osGetSR
+80098BF0 __osSetFpcCsr
+80098C00 __osSpRawReadIo
+80098C50 __osSpRawWriteIo
+80098CA0 __osExceptionPreamble
+80098CB0 __osException
+800991A8 __rmonPanic
+800991F8 send_mesg
+800992AC handle_CpU
+800992E0 __osEnqueueAndYield
+80099370 __osEnqueueThread
+800993B8 __osPopThread
+800993C8 __osDispatchThread
+80099508 __osCleanupThread
+80099510 osMapTLBRdb
+80099570 osPiRawReadIo
+800995D0 _bzero
+80099670 __osDequeueThread
+800996B0 __osPiCreateAccessQueue
+80099700 __osSiGetAccess
+80099744 __osSiRelAccess
+80099770 osGetThreadPri
+80099780 MusFxBankNumberOfEffects
+80099790 osSetThreadPri
+80099870 osPiRawStartDma
+80099950 __osDevMgrMain
+80099AD0 __osGetActiveQueue
+80099AE0 __osViSwapContext
+80099E40 __osSiRawStartDma
+80099F40 __osSiGetAccess
+80099F84 __osSiRelAccess
+80099FB0 __osSpGetStatus
+80099FC0 __osSpSetStatus
+80099FD0 _bcopy
+8009A2E0 __osSpSetPc
+8009A320 __osSpRawStartDma
+8009A3B0 __osSpDeviceBusy
+8009A3E0 osJamMesg
+8009A530 osPiGetCmdQueue
+8009A560 alSynDelete
+8009A570 __osAiDeviceBusy
+8009A5A0 alSaveNew
+8009A5E4 alMainBusNew
+8009A638 alAuxBusNew
+8009A68C alResampleNew
+8009A714 alLoadNew
+8009A7BC alEnvmixerNew
+8009A860 init_lpfilter
+8009A900 alFxNew
+8009AD20 alSynAllocFX
+8009ADC0 alAuxBusParam
+8009ADF0 alMainBusPull
+8009AF10 alLoadParam
+8009B0E4 alRaw16Pull
+8009B490 load_text_0580
+8009B5BC alAdpcmPull
+8009BA60 alResampleParam
+8009BB4C alResamplePull
+8009BD60 _ldexpf
+8009BD88 _frexpf
+8009BE74 alEnvmixerParam
+8009C124 env_text_03C4
+8009C3BC env_text_065C
+8009C46C alEnvmixerPull
+8009C9C0 alAuxBusParam
+8009C9F0 alAuxBusPull
+8009CAD0 alSaveParam
+8009CB04 alSavePull
+8009CB90 osSetIntMask
+8009CBF0 _Litob
+8009CEF0 _Ldtob
+8009D4F0 xldtob_text_0600
+8009D5D0 xldtob_text_06E0
+8009DCC0 __osSetCompare
+8009DCD0 __osSiDeviceBusy
+8009DF20 kdebugserver_text_0220
+8009DF6C kdebugserver_text_026C
+8009DF98 kdebugserver
+8009E180 __osSyncPutChars
+8009E2B0 osDestroyThread
+8009E3B0 alFilterNew
+8009E3D0 _doModFunc
+8009E478 _filterBuffer
+8009E530 _saveBuffer
+8009E6B8 _loadBuffer
+8009E844 _loadOutputBuffer
+8009EC80 alFxParam
+8009EC98 alFxPull
+8009EFE0 alCopy
+8009F060 lldiv
+8009F160 ldiv
+8009F1F0 __osGetCause
+8009F200 __osAtomicDec
+800A0740 aspMainTextStart
+800E9284 __osPiDevMgr
+800E92E4 __osViDevMgr
+800E95F0 __osTimerList
+800F0DE0 __osViCurr
+800F0DE8 __osViNext
+800F0F00 __osThreadTail
+800F7AD4 __osCurrentTime
+800F7B7C leomecha_bss_0004
+800F7D34 __osBbCardChange
+800F8620 __osPiDevMgr
+800F8628 __osPiDevMgr
+800F8670 alGlobals
+800F8680 aisetnextbuf_data_0000
+800F86F0 __osActiveQueue
+800F86F4 __osViNext
+800F86FC osViClock
+800F8700 xprintf_data_0000
+800F8724 xprintf_data_0024
+800F8750 __osTimerList
+800F8788 __osRunQueue
+800F878C __osActiveQueue
+800F8790 __osRunningThread
+800F87A0 __osPiAccessQueueEnabled
+800F8950 env_data_0000
+800F8A4E env_data_00FE
+800F8B30 xlitob_data_0000
+800F8B44 xlitob_data_0014
+800F8B60 kdebugserver_data_0000
+800F8B64 kdebugserver_data_0004
+800F8B68 kdebugserver_data_0008
+800F8B74 __osRdbWriteOK
+800F97E0 llcvt_rodata_0000
+800F97E8 llcvt_rodata_0008
+800F97F0 synthesizer_rodata_0000
+800F9800 xprintf_rodata_0000
+800F9804 xprintf_rodata_0004
+800F980C xprintf_rodata_000C
+800F9980 resample_rodata_0000
+800F99A8 resample_rodata_0028
+800F99B0 resample_rodata_0030
+800F99D0 env_rodata_0010
+800F9A20 __osRcpImTable
+800F9AA0 xldtob_rodata_0000
+800F9AE8 xldtob_rodata_0048
+800F9AEC xldtob_rodata_004C
+800F9AF8 xldtob_rodata_0058
+80257694 FB_BGCOLOR
+802AFEEC player_bss_003C
+802AFF3C __additional_scanline
+802B2F00 pimgr_bss_0000
+802B30B0 pimgr_bss_01B0
+802B40B0 pimgr_bss_11B0
+802B40C8 pimgr_bss_11C8
+802B40D0 vimgr_bss_0000
+802B4280 vimgr_bss_01B0
+802B5280 vimgr_bss_11B0
+802B5298 vimgr_bss_11C8
+802B52B0 vimgr_bss_11E0
+802B52C8 vimgr_bss_11F8
+802B52E0 __osEventStateTab
+802B5360 __osContPifRam
+802B53A0 __osContLastCmd
+802B53A1 __osMaxControllers
+802B5458 __osBaseCounter
+802B545C __osViIntrCount
+802B5460 __osTimerCounter
+802B5470 siacs_bss_0000
+802B5478 __osPiAccessQueue
+802B54B0 kdebugserver_bss_0000
+802BA6FC __osContPifRam
+802BA8A4 __osCurrentTime

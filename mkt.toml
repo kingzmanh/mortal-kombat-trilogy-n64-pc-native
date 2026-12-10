@@ -1,0 +1,160 @@
+# N64Recomp configuration for Mortal Kombat Trilogy (USA) (Rev 2), N64.
+#
+# Memory layout (from the boot code and the game's overlay tables, tools/mktsyms.py):
+#   main   rom 0x001000 vram 0x80001000: CPU code to 0x8009F260, then rspboot, Fast3D 2.0D and
+#          n_audio aspMain microcode, then data/rodata to 0x800FA5F0; BSS 0x800FA5F0 + 0x1BB170.
+#   overlays: table A (0x800A1F60, 32 x 24 bytes) and table B (0x800A27D4, 15) give
+#          {romStart, romEnd, vramStart, vramEnd, bssStart, bssEnd}; 24 of them hold code,
+#          mostly at 0x803F0F30 (stage/mode code) and 0x803E1540 / 0x802B5B80.
+# The boot code clears BSS and jumps to 0x80080B1C with $sp = 0x802578C0.
+
+[input]
+entrypoint = 0x80001000
+symbols_file_path = "recomp/mkt.syms.toml"
+rom_file_path = "baserom.z64"
+output_func_path = "RecompiledFuncs"
+
+[patches]
+# The game's extra copies of libultra's disable/restore-interrupt pair (no interrupts on PC).
+# Pieces of libultra exceptasm between the named handlers (runtime replaces the exception code).
+ignored = ["mkt_exc_800991B0", "mkt_exc_800991C8", "mkt_exc_800993E8",
+    "mkt_proc_save", "mkt_proc_restore", "mkt_proc_swap", "mkt_proc_exec"]
+# __osSyncPutChars: debug-console output through the exception code (nothing to print to on PC).
+stubs = ["mkt_DisableInt_a", "mkt_RestoreInt_a", "mkt_DisableInt_b", "mkt_RestoreInt_b", "__osSyncPutChars", "mkt_RdbSend", "mkt_RdbSend2"]
+
+# Overlay code: func_80082EE0(rom, ram, size, ...) loads every overlay (and asset block) in
+# 0x6000-byte pieces. host/src/overlays.cpp swaps the recompiled overlay code in for the whole range.
+[[patches.hook]]
+func = "func_80082EE0"
+before_vram = 0x80082EE0
+text = "{ extern void mkt_dma_hook(uint32_t, uint32_t, uint32_t); mkt_dma_hook((uint32_t)ctx->r4, (uint32_t)ctx->r5, (uint32_t)ctx->r6); }"
+
+# Polling loops (tools/spinloops.py + the main loop's frame-slot wait): on the N64 another thread
+# or an interrupt changes the polled word; the runtime switches game threads only inside OS
+# calls, so each loop yields (host/src/ultra_extras.cpp, mkt_spin).
+[[patches.hook]]
+func = "func_80082EE0"
+before_vram = 0x80082FC0
+text = "{ extern void mkt_spin(uint8_t*); mkt_spin(rdram); }"   # DMA: wait for the completion flag
+
+[[patches.hook]]
+func = "func_8008140C"
+before_vram = 0x80081474
+text = "{ extern void mkt_spin(uint8_t*); extern void mkt_trace_slots(uint8_t*); mkt_trace_slots(rdram); mkt_spin(rdram); }"   # boot: wait for the frame slots (loops branch back to 0x80081474)
+
+[[patches.hook]]
+func = "func_80014A48"
+before_vram = 0x80014A94
+text = "{ extern void mkt_spin(uint8_t*); mkt_spin(rdram); }"   # wait for the game tick to change
+
+[[patches.hook]]
+func = "func_8006DF44"
+before_vram = 0x8006DF60
+text = "{ extern void mkt_spin(uint8_t*); mkt_spin(rdram); }"   # wait for the next game tick
+
+[[patches.hook]]
+func = "func_8006DF44"
+before_vram = 0x8006DF7C
+text = "{ extern void mkt_spin(uint8_t*); mkt_spin(rdram); }"   # ... and the one after
+
+[[patches.hook]]
+func = "func_80013EB8"
+before_vram = 0x80013F94
+text = "{ extern void mkt_spin(uint8_t*); mkt_spin(rdram); }"   # main loop: wait for a free frame slot
+
+# Debug trace points (MKT_TRACE=1, host/src/ultra_extras.cpp): first passes and a count.
+[[patches.hook]]
+func = "func_80080BF0"
+before_vram = 0x80080BF0
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"main thread\"); }"
+
+[[patches.hook]]
+func = "func_80080C74"
+before_vram = 0x80080C74
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"game init\"); }"
+
+[[patches.hook]]
+func = "func_80013EB8"
+before_vram = 0x80013EB8
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"main loop\"); }"
+
+[[patches.hook]]
+func = "func_8005A758"
+before_vram = 0x8005A758
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"process scheduler\"); }"
+
+[[patches.hook]]
+func = "func_800830B0"
+before_vram = 0x800830B0
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"dma thread\"); }"
+
+[[patches.hook]]
+func = "func_800816F0"
+before_vram = 0x800817A4
+text = "{ extern void mkt_trace_fb(uint8_t*, uint32_t); mkt_trace_fb(rdram, (uint32_t)ctx->r2); }"
+
+[[patches.hook]]
+func = "func_8008159C"
+before_vram = 0x8008159C
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"sp done (msg 1)\"); }"
+
+[[patches.hook]]
+func = "func_80081684"
+before_vram = 0x80081684
+text = "{ extern void mkt_trace(const char*); mkt_trace(\"dp done (msg 2)\"); }"
+
+# MKT_TRACE_SWITCHES=1: log both players' switch words after the input remap (func_80014450).
+[[patches.hook]]
+func = "func_80014450"
+before_vram = 0x8001456C
+text = "{ extern void mkt_trace_switches(uint8_t*); mkt_trace_switches(rdram); }"
+
+# Test runs only (MKT_TEST_GOD=1 / MKT_TEST_P2WEAK=1): main loop, once per frame after the frame
+# slot is claimed. P1 health 0x8016998C, P2 0x80169C60 (s16, full 0xA6, 0 between fights).
+[[patches.hook]]
+func = "func_80013EB8"
+before_vram = 0x80013FA4
+text = "{ extern void mkt_test_cheats(uint8_t*); mkt_test_cheats(rdram); }"
+
+# Arena setup func_80008E30(arena): stores the arena (u16 0x802576C6), then func_800090CC(descriptor
+# 0x80109FA0[arena]) loads the stage overlay through func_80009080. MKT_TEST_STAGES=1 (test runs)
+# replaces the arena argument with the next fight arena, so every stage overlay gets loaded.
+[[patches.hook]]
+func = "func_80008E30"
+before_vram = 0x80008E30
+text = "{ extern uint32_t mkt_test_stage(uint8_t*, uint32_t); ctx->r4 = (gpr)(int32_t)mkt_test_stage(rdram, (uint32_t)ctx->r4); }"
+
+# Hidden games: func_80039CFC (before each next match) opens overlay A30 when both players are in
+# (u16 0x80169938 and 0x80169BD0 == 1) and the match counter u16 0x802576BC == 100, A29 at 50.
+# MKT_TEST_MATCHES=n (test runs) sets the counter there, once both players are in.
+[[patches.hook]]
+func = "func_80039CFC"
+before_vram = 0x80039CFC
+text = "{ extern void mkt_test_matches(uint8_t*); mkt_test_matches(rdram); }"
+
+# Online versus (host/src/netplay.cpp): after func_80082B3C has built both players' raw pad words
+# for this logic tick, mkt_net_tick swaps in the lockstep inputs (host = P1, guest = P2).
+[[patches.hook]]
+func = "func_80014450"
+before_vram = 0x8001446C
+text = "{ extern void mkt_net_tick(uint8_t*); mkt_net_tick(rdram); }"
+
+# Online: the random seed at each game reset comes from the host (func_80014824 seeds from osGetTime).
+[[patches.hook]]
+func = "func_80014824"
+before_vram = 0x800148AC
+text = "{ extern void mkt_net_seed(recomp_context*); mkt_net_seed(ctx); }"
+
+# Online: the scheduler counts one video frame per run (host/src/netplay.cpp, mkt_net_frames).
+[[patches.hook]]
+func = "func_8005A8D8"
+before_vram = 0x8005A8D8
+text = "{ extern void mkt_net_frames(uint8_t*); mkt_net_frames(rdram); }"
+
+# Online: the video-frame handler (func_800816F0) bumps u16 0x802AC74C and recomputes the game timer
+# 0x8012C6A4 from it at 0x8008174C; mkt_net_vi puts the lockstep value back first, so the timers only
+# move with the lockstep tick (a press stamped between two ticks must read the same on both PCs).
+[[patches.hook]]
+func = "func_800816F0"
+before_vram = 0x8008174C
+text = "{ extern void mkt_net_vi(uint8_t*); mkt_net_vi(rdram); }"

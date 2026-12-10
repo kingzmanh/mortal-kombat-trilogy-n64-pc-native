@@ -1,0 +1,5 @@
+80014A94 func_80014A48        80014A48 len=2 loads=1
+8006DF60 func_8006DF44        8006DF44 len=2 loads=1
+8006DF7C func_8006DF44        8006DF44 len=2 loads=1
+80081470 func_8008140C        8008140C len=10 loads=1
+80082FC0 func_80082EE0        80082EE0 len=3 loads=1

@@ -1,0 +1,24 @@
+Mortal Kombat Trilogy - PC native: what is built into the program, and the licences
+
+Our own code (host/, tools/, the build files) is under the GNU GPL version 3 (LICENSE),
+because the program links N64ModernRuntime and RecompFrontend, which are GPL-3.
+
+  N64ModernRuntime (librecomp, ultramodern)   GPL-3.0          GPL-3.0.txt
+  RecompFrontend (recompui, recompinput)      GPL-3.0          GPL-3.0.txt
+  N64Recomp, RSPRecomp (build-time tools,     MIT              N64Recomp-MIT.txt
+    and their runtime headers)
+  RT64 (the N64 renderer)                     MIT              RT64-MIT.txt
+  SDL2 2.32.10                                zlib             SDL2-zlib.txt
+  RmlUi                                       MIT              RmlUi-MIT.txt
+  lunasvg                                     MIT              lunasvg-MIT.txt
+  FreeType                                    FreeType licence FreeType.txt
+  xxHash                                      BSD-2-Clause     xxHash-BSD.txt
+  miniz                                       MIT              miniz-MIT.txt
+  o1heap                                      MIT              o1heap-MIT.txt
+  GamepadMotionHelpers                        MIT              GamepadMotionHelpers-MIT.txt
+  PromptFont, Inter, Noto Emoji (fonts)       SIL OFL 1.1      promptfont.txt (the OFL text)
+  DirectX Shader Compiler (dxcompiler.dll,    Microsoft / LLVM redistributable, shipped as
+    dxil.dll)                                 released by Microsoft
+  Visual C++ runtime DLLs                     Microsoft redistributable (app-local)
+
+Mortal Kombat Trilogy itself is not included: the player supplies their own ROM.

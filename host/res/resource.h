@@ -1,0 +1,11 @@
+#define IDD_HOST      100
+#define IDD_JOIN      101
+#define IDD_WAIT      102
+#define IDC_ADDR      1003
+#define IDC_PORT      1004
+#define IDC_DELAY     1005
+#define IDC_NOTE      1006
+#define IDC_COPY      1007
+#define IDC_LIST      1008
+#define IDC_FOUND     1009
+#define IDC_WAITTEXT  1010
