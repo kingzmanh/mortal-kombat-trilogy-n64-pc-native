@@ -54,6 +54,8 @@ namespace mkt {
         void queue_samples(int16_t* samples, size_t sample_count);
         size_t get_frames_remaining();
         void set_frequency(uint32_t frequency);
+        // SP task thread: an audio task (its OSTask in RDRAM) has finished; its buffer may play.
+        void task_done(const uint8_t* task_block);
     }
     void init_config();
     // profiler.cpp: MKT_PROFILE_GFX=1 samples the renderer thread inside send_dl.

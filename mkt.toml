@@ -158,3 +158,8 @@ text = "{ extern void mkt_net_frames(uint8_t*); mkt_net_frames(rdram); }"
 func = "func_800816F0"
 before_vram = 0x8008174C
 text = "{ extern void mkt_net_vi(uint8_t*); mkt_net_vi(rdram); }"
+
+[[patches.hook]]
+func = "func_80081AA0"
+before_vram = 0x80081ABC
+text = "{ extern void mkt_rsp_task_submit(uint8_t*, uint32_t); mkt_rsp_task_submit(rdram, (uint32_t)MEM_W(ctx->r29, 0x18)); }"   # every RSP task starts here: audio buffers are busy until their task ends

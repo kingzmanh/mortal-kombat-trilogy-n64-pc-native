@@ -41,6 +41,18 @@ SHA-1 11f2488b21f9f7185c25905dd02c2955c35ad5c1, XXH3-64 0x37E3D9F33F9D7F7E, head
 - **Audio**: empty audio tasks (data_size 0) end at once (aspMain would jump through garbage). The game
   sizes each frame as target - osAiGetLength; the host reports the SDL queue above a ~40 ms cushion,
   at most one buffer, as AI_LEN would (a larger value made the size negative and broke the audio code).
+- **Audio buffer timing** (the "shhh" fix, 2026-12-10): func_80088FB0 hands the AI the buffer of the
+  previous frame's audio task right after sending that task, because on hardware the AI reads it only
+  when the playing buffer ends. The runtime runs RSP tasks on their own thread and copied the buffer at
+  osAiSetNextBuffer, while the task was still writing it: old and new samples mixed, heard as a constant
+  hiss of sound fragments. Each buffer belongs to one task (OSTask = buffer info block + 8), so a hook
+  before osSpTaskStartGo (func_80081AA0, mkt_rsp_task_submit) marks the buffer busy, the aspMain wrapper
+  (main.cpp) releases it when the task ends, and audio_output.cpp queues held buffers in order then.
+  Result: the boot sound is the emulator's sample for sample (max difference 1); MKT_TRACE_AUDIO_RACE=1
+  counts buffers that change after being copied (2 of 7200, at startup).
+- Reference recordings: tools/m64p_wav_audio.c (mupen64plus audio plugin writing the AI buffers to
+  M64P_WAV) and tools/m64p_script_input.c (MKT_INPUT_SCRIPT for mupen64plus), with mupen64plus 2.6.0 in
+  Tools/N64 tools (reference only), --gfx dummy: no window, no sound. Our side: MKT_AUDIO_DUMP=<wav>.
 
 ## Controls
 Fights use each player's Kontrol Konfigure table (options: Up + Start on the title, carousel ->

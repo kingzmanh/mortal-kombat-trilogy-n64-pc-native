@@ -127,3 +127,8 @@ extern "C" void mkt_test_matches(uint8_t* rdram) {
     done = true;
     std::printf("[test] match counter set to %d\n", std::atoi(env));
 }
+
+#if !defined(MKT_RT64)
+// Test build (no sound output): the RSP task-submit hook has nothing to do.
+extern "C" void mkt_rsp_task_submit(uint8_t*, uint32_t) {}
+#endif

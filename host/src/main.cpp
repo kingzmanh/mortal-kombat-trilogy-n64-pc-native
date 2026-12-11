@@ -207,12 +207,37 @@ namespace {
     // the task just ends; aspMain would read whatever DMEM holds and jump through it.
     RspExitReason empty_audio_task(uint8_t*, uint32_t) { return RspExitReason::Broke; }
 
+    // The audio task the SP task thread is about to run (get_rsp_microcode and the run happen on
+    // that thread, one after the other); when it ends, its buffer may be played (audio_output.cpp).
+    const OSTask* running_audio_task = nullptr;
+
+    void audio_task_finished() {
+#if defined(MKT_RT64)
+        if (running_audio_task != nullptr) {
+            mkt::audio::task_done((const uint8_t*)running_audio_task);
+        }
+#endif
+    }
+
+    RspExitReason run_aspMain(uint8_t* rdram, uint32_t ucode_addr) {
+        RspExitReason r = aspMain(rdram, ucode_addr);
+        audio_task_finished();
+        return r;
+    }
+
+    RspExitReason run_empty_audio_task(uint8_t* rdram, uint32_t ucode_addr) {
+        RspExitReason r = empty_audio_task(rdram, ucode_addr);
+        audio_task_finished();
+        return r;
+    }
+
     RspUcodeFunc* get_rsp_microcode(const OSTask* task) {
         if (task->t.type == M_AUDTASK) {
+            running_audio_task = task;
             if (task->t.data_size == 0) {
-                return empty_audio_task;
+                return run_empty_audio_task;
             }
-            return aspMain;
+            return run_aspMain;
         }
         std::fprintf(stderr, "[host] no RSP microcode for task type %u\n", (unsigned)task->t.type);
         return nullptr;
